@@ -1,0 +1,9 @@
+streamlit
+google-genai
+seaborn
+pandas
+numpy
+scipy
+scikit-learn
+plotly
+python-dotenv
