@@ -1,3 +1,4 @@
+https://ai-eda-studio-pro.streamlit.app/
 # 📊 AI EDA Studio Pro
 
 An interactive, end-to-end **Exploratory Data Analysis (EDA) & Machine Learning web application** built with **Python, Streamlit, Plotly, Scikit-Learn, and Google Gemini API**. Designed to compress hours of repetitive data profiling, visualization, and baseline modeling into seconds.
