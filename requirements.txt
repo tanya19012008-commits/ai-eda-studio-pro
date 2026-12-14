@@ -6,4 +6,6 @@ numpy
 scipy
 scikit-learn
 plotly
+statsmodels
+openpyxl
 python-dotenv
