@@ -197,14 +197,16 @@ with tab1:
         st.plotly_chart(fig, use_container_width=True)
         if st.button("🤖 Interpret This Chart with AI"):
             with st.spinner("AI analyzing chart statistics..."):
-                # Gather actual chart data summary
-                if y_ax and y_ax != "None":
-                    chart_summary = df[[x_ax, y_ax]].describe().to_string()
-                    if hue and hue != "None":
-                        group_summary = df.groupby([x_ax, hue])[y_ax].mean().to_string()
-                        chart_summary += f"\n\nGroup Means by {hue}:\n{group_summary}"
+                if chart_type == "Correlation Heatmap (Annotated)":
+                    num_df = df.select_dtypes(include="number")
+                    chart_summary = num_df.corr().round(2).to_string() if not num_df.empty else df.describe().to_string()
+                elif isinstance(x_ax, str) and x_ax in df.columns:
+                    if isinstance(y_ax, str) and y_ax in df.columns and pd.api.types.is_numeric_dtype(df[y_ax]):
+                        chart_summary = df.groupby(x_ax, observed=False)[y_ax].describe().round(2).to_string()
+                    else:
+                        chart_summary = df[x_ax].value_counts().head(10).to_string()
                 else:
-                    chart_summary = df[x_ax].value_counts().head(10).to_string()
+                    chart_summary = df.describe(include="all").round(2).to_string()
                 
                 prompt = f"""
                 Analyze the following chart and its underlying data summary. Do not ask for more data; provide your analysis directly based on these numbers.
