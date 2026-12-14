@@ -42,11 +42,16 @@ with st.sidebar:
     if not server_api_key:
         server_api_key = os.getenv("GEMINI_API_KEY", "")
 
-    user_api_key = st.text_input("Optional: Custom Gemini API Key", type="password", help="Leave blank to use the built-in demo key.")
+    user_api_key = st.sidebar.text_input(
+        "Optional: Custom Gemini API Key",
+        value="",
+        type="password",
+        help="Leave blank to use the built-in demo key."
+    )
     api_key = user_api_key.strip() if user_api_key else server_api_key
 
     if server_api_key and not user_api_key:
-        st.success("✅ Demo AI Key Active (No setup needed)")
+        st.sidebar.success("✅ Demo AI Key Active")
 
     model_name = st.selectbox("Intelligence Model", ["gemini-3.5-flash-lite", "gemini-3-flash-preview"])
     
